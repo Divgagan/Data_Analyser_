@@ -259,11 +259,13 @@ if task:
                 st.markdown("### 📈 Visualizations")
                 with st.container(border=True):
                     if os.path.exists(f'{DOCKER_WORK_DIR}/output.png'):
-                        st.image(f'{DOCKER_WORK_DIR}/output.png', use_container_width=True)
+                        with open(f'{DOCKER_WORK_DIR}/output.png', "rb") as image_file:
+                            st.image(image_file.read(), use_container_width=True)
                         with open(f'{DOCKER_WORK_DIR}/output.png', "rb") as file:
                             st.download_button(label="⬇️ Download Plot", data=file, file_name="insight_plot.png", mime="image/png")
                     elif os.path.exists(f'{DOCKER_WORK_DIR}/outputplot.png'):
-                        st.image(f'{DOCKER_WORK_DIR}/outputplot.png', use_container_width=True)
+                        with open(f'{DOCKER_WORK_DIR}/outputplot.png', "rb") as image_file:
+                            st.image(image_file.read(), use_container_width=True)
                         with open(f'{DOCKER_WORK_DIR}/outputplot.png', "rb") as file:
                             st.download_button(label="⬇️ Download Plot", data=file, file_name="insight_plot.png", mime="image/png")
                         

@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from autogen_ext.models.openai import OpenAIChatCompletionClient
-from autogen_core.models import CreateResult
+from autogen_core.models import CreateResult, ModelFamily
 from config.constant import MODEL
 
 load_dotenv()
@@ -34,7 +34,19 @@ class RotatingModelClient:
 
     def __init__(self, keys: list[str], model: str):
         self._clients = [
-            OpenAIChatCompletionClient(model=model, api_key=k) for k in keys
+            OpenAIChatCompletionClient(
+                model=model,
+                api_key=k,
+                base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+                model_info={
+                    "vision": False,
+                    "function_calling": True,
+                    "json_output": True,
+                    "structured_output": True,
+                    "family": ModelFamily.UNKNOWN,
+                },
+            )
+            for k in keys
         ]
         self._index = 0
         print(f"RotatingModelClient: loaded {len(self._clients)} API key(s).")
